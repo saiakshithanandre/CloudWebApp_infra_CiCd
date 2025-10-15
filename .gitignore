@@ -1,0 +1,16 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+# keep the lock file tracked (recommended)
+# .terraform.lock.hcl
+
+# OS / editor junk
+.DS_Store
+*.swp
+
+# Node/Java (if present)
+node_modules/
+target/
+build/

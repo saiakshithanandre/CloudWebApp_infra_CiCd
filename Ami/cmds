@@ -1,0 +1,11 @@
+packer init .
+packer build .
+
+packer validate packer.json packer validate packer.json
+packer build packer.json
+
+
+--> amazon-ebs: AMIs were created:
+us-east-1: ami-0861890d402fc9406
+
+ami-05f663378ecac667d

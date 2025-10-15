@@ -1,0 +1,38 @@
+{
+  "builders": [{
+    "type": "amazon-ebs",
+    "profile": "aks",
+    "region": "us-east-1",
+    "instance_type": "t2.micro",
+    "source_ami_filter": {
+      "filters": {
+        "name": "amzn2-ami-hvm-*-x86_64-gp2",
+        "root-device-type": "ebs",
+        "virtualization-type": "hvm"
+      },
+      "owners": ["amazon"],
+      "most_recent": true
+    },
+    "ssh_username": "ec2-user",
+    "ami_name": "spring-app-custom-{{timestamp}}"
+  }],
+  "provisioners": [{
+    "type": "shell",
+    "inline": [
+
+        "set -euxo pipefail",
+        "sudo yum update -y",
+        "sudo amazon-linux-extras install -y docker",
+        "sudo systemctl enable --now docker",
+        "sudo usermod -aG docker ec2-user || true",
+        "sudo docker pull akshithanandre/aws-terraform-docker-app:latest",
+        "sudo docker rm -f springapp || true",
+        "sudo docker run -d --restart=always --name springapp -p 8080:8080 akshithanandre/aws-terraform-docker-app:latest",
+        "sleep 5",
+        "sudo docker ps || true",
+        "curl -sS localhost:8080 || true"
+
+
+    ]
+  }]
+}
